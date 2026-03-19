@@ -1,0 +1,2 @@
+# AI-Model-Manager
+自动加载diffusers和vLLM支持的大模型并创建前台图形化界面，帮助小白一键使用下载好的模型
