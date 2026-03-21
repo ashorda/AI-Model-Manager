@@ -1,0 +1,28 @@
+# Build outputs
+/dist/
+/ModelControlCenter/
+/ModelControlCenter-Portable/
+/ModelControlCenter-Portable.zip
+/model-control-center.exe
+/model-control-center.exe.config
+
+# Runtime data
+/data/
+
+# Temporary assets
+/tmp-model-control-center*.png
+
+# Unrelated local experiments / backups
+/z-image-gradio/
+/setup-android-automation.ps1
+/model-control-center-winforms-backup.ps1
+
+# User/system files
+*.lnk
+Thumbs.db
+Desktop.ini
+
+# Editor and shell noise
+*.log
+*.tmp
+*.bak

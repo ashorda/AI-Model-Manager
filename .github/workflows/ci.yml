@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  powershell-parse:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Parse PowerShell Scripts
+        shell: pwsh
+        run: |
+          $files = @(
+            '.\model-control-center.ps1',
+            '.\model-control-center-core.ps1',
+            '.\build-model-control-center-release.ps1',
+            '.\comfyui-docker\create-comfyui-ui.ps1',
+            '.\vllm-openwebui\create-vllm-openwebui.ps1',
+            '.\vllm-openwebui\list-vllm-models.ps1',
+            '.\vllm-openwebui\refresh-shared-openwebui.ps1',
+            '.\vllm-openwebui\quick-create-vllm-openwebui-gui.ps1',
+            '.\vllm-openwebui\quick-create-vllm-openwebui.ps1'
+          )
+
+          foreach ($file in $files) {
+            [void][scriptblock]::Create((Get-Content -Path $file -Raw -Encoding UTF8))
+            Write-Host "Parsed $file"
+          }
+

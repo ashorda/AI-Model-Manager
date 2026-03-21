@@ -1,0 +1,536 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="模型控制中心"
+        Width="1440"
+        Height="960"
+        MinWidth="1180"
+        MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#F2F5F1"
+        FontFamily="Microsoft YaHei UI"
+        SnapsToDevicePixels="True"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#F2F5F1"/>
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#D8E0D7"/>
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="InputBackgroundBrush" Color="#F8FBF9"/>
+        <SolidColorBrush x:Key="InputBorderBrush" Color="#CBD6CC"/>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#214E3A"/>
+        <SolidColorBrush x:Key="PrimarySoftBrush" Color="#E4F0E8"/>
+        <SolidColorBrush x:Key="PrimaryBorderBrush" Color="#B9CEBE"/>
+        <SolidColorBrush x:Key="MutedBrush" Color="#66705F"/>
+        <SolidColorBrush x:Key="HeadingBrush" Color="#1A2B21"/>
+        <DropShadowEffect x:Key="SoftShadowEffect" BlurRadius="18" ShadowDepth="0" Opacity="0.08" Color="#102A17"/>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CardBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="18"/>
+            <Setter Property="Effect" Value="{StaticResource SoftShadowEffect}"/>
+        </Style>
+
+        <Style x:Key="CardTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource HeadingBrush}"/>
+        </Style>
+
+        <Style x:Key="HintTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+        </Style>
+
+        <Style x:Key="SectionLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#3C4A40"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style x:Key="InputTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Background" Value="{StaticResource InputBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style x:Key="ComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Foreground" Value="#233129"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="ItemBorder"
+                                Margin="0,2,0,2"
+                                Background="Transparent"
+                                BorderBrush="Transparent"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Border x:Name="SelectionAccent"
+                                        Width="4"
+                                        CornerRadius="2"
+                                        Background="#6E9C7E"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Stretch"
+                                        Margin="0,2,0,2"
+                                        Opacity="0"/>
+                                <ContentPresenter Margin="10,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#F3F8F4"/>
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#D7E6DA"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#E7F3EB"/>
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#C7DECE"/>
+                                <Setter TargetName="SelectionAccent" Property="Opacity" Value="1"/>
+                                <Setter Property="Foreground" Value="#163424"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InvisibleToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="OverridesDefaultStyle" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Background="Transparent" BorderThickness="0"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InputComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="MinWidth" Value="220"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Foreground" Value="#1F2937"/>
+            <Setter Property="Background" Value="#FCFEFC"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,4"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemStyle}"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid x:Name="ComboRoot" SnapsToDevicePixels="True">
+                            <Border x:Name="ComboBorder"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="16"/>
+                            <Grid IsHitTestVisible="False">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="46"/>
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter Grid.Column="0"
+                                                  Margin="14,0,10,0"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Left"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+                                <Border x:Name="DropZone"
+                                        Grid.Column="1"
+                                        Margin="4"
+                                        Background="#EDF4EF"
+                                        CornerRadius="12">
+                                    <Path Data="M 0 0 L 4 4 L 8 0"
+                                          Stretch="None"
+                                          Stroke="#40624D"
+                                          StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                            <ToggleButton x:Name="DropDownToggle"
+                                          Style="{StaticResource InvisibleToggleButtonStyle}"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          Focusable="False"
+                                          FocusVisualStyle="{x:Null}"
+                                          ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}">
+                                <Border Margin="0,8,0,0"
+                                        Width="{Binding PlacementTarget.ActualWidth, RelativeSource={RelativeSource AncestorType=Popup}}"
+                                        MaxHeight="280"
+                                        Background="White"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="14"
+                                        Padding="6"
+                                        Effect="{StaticResource SoftShadowEffect}">
+                                    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                                  VerticalScrollBarVisibility="Auto"
+                                                  CanContentScroll="True">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="ComboBorder" Property="BorderBrush" Value="#8AA997"/>
+                                <Setter TargetName="ComboBorder" Property="Background" Value="#FFFFFF"/>
+                                <Setter TargetName="DropZone" Property="Background" Value="#E5F0E8"/>
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter TargetName="ComboBorder" Property="BorderBrush" Value="#8AA997"/>
+                                <Setter TargetName="ComboBorder" Property="Background" Value="#FFFFFF"/>
+                                <Setter TargetName="DropZone" Property="Background" Value="#DDEEE3"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ComboBorder" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ReadOnlyBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#FBFCFD"/>
+            <Setter Property="BorderBrush" Value="{StaticResource InputBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Visible"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.CanContentScroll" Value="False"/>
+        </Style>
+
+        <Style x:Key="SoftProgressBarStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="8"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+            <Setter Property="Foreground" Value="#2B6C4E"/>
+            <Setter Property="Background" Value="#E8EFEA"/>
+        </Style>
+
+        <Style x:Key="BaseButtonStyle" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#1F2937"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#CBD6CC"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.96"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.84"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="#F7FBF8"/>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#D5DED4"/>
+        </Style>
+
+        <Style x:Key="NavButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+            <Setter Property="Width" Value="154"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="8,0"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#D5DED4"/>
+            <Setter Property="Foreground" Value="#51604F"/>
+        </Style>
+
+        <LinearGradientBrush x:Key="WindowBackdropBrush" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#F2F5F1" Offset="0"/>
+            <GradientStop Color="#EAF2ED" Offset="0.45"/>
+            <GradientStop Color="#EFF3F8" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Resources>
+
+    <Grid Margin="16" Background="{StaticResource WindowBackdropBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border x:Name="StatusBanner" Grid.Row="0" CornerRadius="16" BorderThickness="1" Padding="16,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusBannerText" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <Button x:Name="RefreshStatusButton" Grid.Column="1" Style="{StaticResource SecondaryButtonStyle}" Content="刷新状态" Width="96" Margin="14,0,0,0"/>
+                <Button x:Name="StartDockerButton" Grid.Column="2" Style="{StaticResource PrimaryButtonStyle}" Content="启动 Docker" Width="116" Margin="10,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,12">
+            <Button x:Name="NavCreateButton" Style="{StaticResource NavButtonStyle}" Content="创建模型"/>
+            <Button x:Name="NavDepsButton" Style="{StaticResource NavButtonStyle}" Content="依赖检测"/>
+            <Button x:Name="NavVllmButton" Style="{StaticResource NavButtonStyle}" Content="vLLM 工具"/>
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid x:Name="CreatePage">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel MaxWidth="1040" HorizontalAlignment="Center" Margin="0,0,0,12">
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="创建新模型服务" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock Text="diffusers 统一接入 ComfyUI；大语言模型统一接入 vLLM + 共享 Open WebUI。" Style="{StaticResource HintTextStyle}" Margin="0,6,0,0"/>
+                                <Grid Margin="0,14,0,10">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="236"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="120"/>
+                                        </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="模型类型" Style="{StaticResource SectionLabelStyle}"/>
+                                        <ComboBox x:Name="ModelTypeCombo" Grid.Row="0" Grid.Column="0" Margin="0,26,8,2" Width="220" HorizontalAlignment="Left" Style="{StaticResource InputComboBoxStyle}" SelectedIndex="0">
+                                        <ComboBoxItem Content="diffusers"/>
+                                        <ComboBoxItem Content="vLLM"/>
+                                    </ComboBox>
+
+                                        <TextBlock Grid.Row="1" Grid.ColumnSpan="4" Text="模型路径" Style="{StaticResource SectionLabelStyle}" Margin="0,14,0,0"/>
+                                        <TextBox x:Name="ModelPathBox" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,40,18,0" Style="{StaticResource InputTextBoxStyle}"/>
+                                        <Button x:Name="BrowsePathButton" Grid.Row="1" Grid.Column="2" Margin="0,40,10,0" Style="{StaticResource SecondaryButtonStyle}" Content="浏览..."/>
+                                        <Button x:Name="PastePathButton" Grid.Row="1" Grid.Column="3" Margin="0,40,0,0" Style="{StaticResource SecondaryButtonStyle}" Content="粘贴路径"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="端口" Style="{StaticResource SectionLabelStyle}" Margin="0,14,0,0"/>
+                                        <Grid Grid.Row="2" Grid.ColumnSpan="4" Margin="0,40,0,6">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="130"/>
+                                                <ColumnDefinition Width="168"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="170"/>
+                                            </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="PortBox" Grid.Column="0" Style="{StaticResource InputTextBoxStyle}" Text="9983"/>
+                                        <Button x:Name="SuggestPortButton" Grid.Column="1" Margin="16,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Content="推荐空闲端口"/>
+                                        <Button x:Name="CreateModelButton" Grid.Column="3" Margin="16,0,0,0" Style="{StaticResource PrimaryButtonStyle}" Content="创建模型服务"/>
+                                    </Grid>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="16"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="校验结果" Style="{StaticResource CardTitleStyle}"/>
+                                        <Border x:Name="ValidationDot" Width="14" Height="14" CornerRadius="7" Background="#CBD5E1" Margin="14,4,10,0"/>
+                                        <TextBlock x:Name="ValidationStateText" Text="待检查" FontSize="13" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="ValidationBox" Style="{StaticResource ReadOnlyBoxStyle}" Height="88" Margin="0,12,0,4"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="风险说明" Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBox x:Name="RiskBox" Style="{StaticResource ReadOnlyBoxStyle}" Height="88" Margin="0,12,0,4"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="创建预览" Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBox x:Name="PreviewBox" Style="{StaticResource ReadOnlyBoxStyle}" Height="88" Margin="0,12,0,4"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="执行输出" Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock x:Name="CreateProgressText" Text="空闲" Style="{StaticResource HintTextStyle}" Margin="0,10,0,0"/>
+                                    <ProgressBar x:Name="CreateProgressBar" Style="{StaticResource SoftProgressBarStyle}" Minimum="0" Maximum="100" Value="0"/>
+                                    <TextBox x:Name="CreateOutputBox" Style="{StaticResource ReadOnlyBoxStyle}" Height="88" Margin="0,12,0,4"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <Grid x:Name="DepsPage" Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel MaxWidth="1040" HorizontalAlignment="Center">
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="依赖检测" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock Text="在这里检查 Docker、WSL、GPU 以及常用镜像是否就绪；缺什么就补什么。" Style="{StaticResource HintTextStyle}" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="340"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="当前状态" Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBox x:Name="DepsStatusBox" Style="{StaticResource ReadOnlyBoxStyle}" Height="198" Margin="0,14,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="快捷操作" Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="建议先刷新状态，再按需安装 Docker 或补齐镜像。" Style="{StaticResource HintTextStyle}" Margin="0,8,0,0"/>
+                                <StackPanel Margin="0,18,0,0">
+                                    <Button x:Name="DepsRefreshButton" Style="{StaticResource SecondaryButtonStyle}" Content="刷新依赖状态" Margin="0,0,0,12"/>
+                                    <Button x:Name="InstallDockerButton" Style="{StaticResource SecondaryButtonStyle}" Content="安装 Docker" Margin="0,0,0,12"/>
+                                    <Button x:Name="PullVllmImageButton" Style="{StaticResource SecondaryButtonStyle}" Content="下载 vLLM 镜像" Margin="0,0,0,12"/>
+                                    <Button x:Name="PullOpenWebUIButton" Style="{StaticResource SecondaryButtonStyle}" Content="下载 Open WebUI 镜像" Margin="0,0,0,12"/>
+                                    <Button x:Name="BuildComfyUIButton" Style="{StaticResource SecondaryButtonStyle}" Content="下载 ComfyUI 镜像"/>
+                                </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="执行输出" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock Text="这里会记录安装 Docker、拉取镜像和构建 ComfyUI 的过程。" Style="{StaticResource HintTextStyle}" Margin="0,8,0,0"/>
+                                <TextBlock x:Name="DepsProgressText" Text="空闲" Style="{StaticResource HintTextStyle}" Margin="0,10,0,0"/>
+                                <ProgressBar x:Name="DepsProgressBar" Style="{StaticResource SoftProgressBarStyle}" Minimum="0" Maximum="100" Value="0"/>
+                                <TextBox x:Name="DepsOutputBox" Style="{StaticResource ReadOnlyBoxStyle}" Height="188" Margin="0,14,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <Grid x:Name="VllmPage" Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel MaxWidth="1040" HorizontalAlignment="Center">
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="共享 Open WebUI" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock x:Name="VllmInfoText" Text="共享前端地址：http://127.0.0.1:3000" Style="{StaticResource HintTextStyle}" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="340"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="聚合说明" Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="新增 vLLM 模型后，不会再额外创建独立前端；程序会把它聚合到现有的共享 Open WebUI 中。" Style="{StaticResource HintTextStyle}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="VllmProgressText" Text="空闲" Style="{StaticResource HintTextStyle}" Margin="0,10,0,0"/>
+                                    <ProgressBar x:Name="VllmProgressBar" Style="{StaticResource SoftProgressBarStyle}" Minimum="0" Maximum="100" Value="0"/>
+                                    <TextBox x:Name="VllmOutputBox" Style="{StaticResource ReadOnlyBoxStyle}" Height="186" Margin="0,14,0,4"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="快捷操作" Style="{StaticResource CardTitleStyle}"/>
+                                    <TextBlock Text="适合在新增模型后刷新共享前端，&#x0a;也方便查看当前聚合结果。" Style="{StaticResource HintTextStyle}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                                    <StackPanel Margin="0,18,0,0">
+                                        <Button x:Name="RefreshSharedWebUIButton" Style="{StaticResource SecondaryButtonStyle}" Content="刷新共享 Open WebUI" Margin="0,0,0,12"/>
+                                        <Button x:Name="ListVllmModelsButton" Style="{StaticResource SecondaryButtonStyle}" Content="查看已接入 vLLM 模型" Margin="0,0,0,12"/>
+                                        <Button x:Name="OpenSharedWebUIButton" Style="{StaticResource PrimaryButtonStyle}" Content="打开共享前端"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="使用建议" Style="{StaticResource CardTitleStyle}"/>
+                                <TextBlock Text="如果页面里没有立刻出现新模型，可以先点“刷新共享 Open WebUI”，再到前端顶部模型下拉框里手动切换一次。" Style="{StaticResource HintTextStyle}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

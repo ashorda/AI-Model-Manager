@@ -1,0 +1,71 @@
+name: Release Build
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PowerShell Module Cache
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module ps2exe -Scope CurrentUser -Force
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Resolve Version
+        id: version
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $version = "${{ github.ref_name }}".TrimStart('v')
+          } else {
+            $version = (Get-Content -Path .\VERSION -Raw -Encoding UTF8).Trim()
+          }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Build Release Assets
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\build-model-control-center-release.ps1 -Version "${{ steps.version.outputs.version }}"
+
+      - name: Upload Workflow Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Model-Manager-${{ steps.version.outputs.version }}
+          path: |
+            dist/ModelControlCenter-Setup.exe
+            ModelControlCenter-Portable.zip
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: AI Model Manager ${{ steps.version.outputs.version }}
+          files: |
+            dist/ModelControlCenter-Setup.exe
+            ModelControlCenter-Portable.zip
+          generate_release_notes: true
+          overwrite_files: true
+          body: |
+            AI Model Manager ${{ steps.version.outputs.version }}
+
+            包含：
+            - ModelControlCenter-Setup.exe
+            - ModelControlCenter-Portable.zip
+
+            更新摘要：
+            - 修复共享 Open WebUI 刷新报错
+            - 优化依赖下载/构建过程的实时日志与进度展示
+            - 修复超长输出导致界面观感变差的问题
