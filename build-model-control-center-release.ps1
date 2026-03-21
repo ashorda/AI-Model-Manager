@@ -76,6 +76,10 @@ if ([string]::IsNullOrWhiteSpace($Version)) {
     $Version = (Get-Content -Path $versionFile -Raw -Encoding UTF8).Trim()
 }
 
+if (-not (Get-Command Invoke-ps2exe -ErrorAction SilentlyContinue)) {
+    Import-Module ps2exe -ErrorAction Stop
+}
+
 foreach ($dir in @($distDir, $bundleRoot, $portableRoot)) {
     if (-not (Test-Path $dir)) {
         New-Item -ItemType Directory -Path $dir -Force | Out-Null
