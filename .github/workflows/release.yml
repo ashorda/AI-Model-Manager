@@ -15,18 +15,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup PowerShell Module Cache
-        shell: pwsh
+        shell: powershell
         run: |
           Set-PSRepository PSGallery -InstallationPolicy Trusted
           Install-Module ps2exe -Scope CurrentUser -Force
 
       - name: Install Inno Setup
-        shell: pwsh
+        shell: powershell
         run: choco install innosetup --no-progress -y
 
       - name: Resolve Version
         id: version
-        shell: pwsh
+        shell: powershell
         run: |
           if ("${{ github.ref_type }}" -eq "tag") {
             $version = "${{ github.ref_name }}".TrimStart('v')
@@ -36,7 +36,7 @@ jobs:
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Build Release Assets
-        shell: pwsh
+        shell: powershell
         run: |
           powershell -ExecutionPolicy Bypass -File .\build-model-control-center-release.ps1 -Version "${{ steps.version.outputs.version }}"
 
